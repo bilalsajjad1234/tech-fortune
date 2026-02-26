@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import tech from '../assets/tech.png'
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
 
-  // Close menu on route change or outside click
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden'
@@ -17,31 +16,45 @@ function Navbar() {
 
   const closeMenu = () => setIsOpen(false)
 
+  const desktopLinkClass = ({ isActive }) =>
+    `text-sm font-medium transition-all duration-200 pb-1 ${
+      isActive
+        ? 'text-gray-900 font-bold border-b-2 border-purple-700'
+        : 'text-gray-500 hover:text-gray-900'
+    }`
+
+  const mobileLinkClass = ({ isActive }) =>
+    `text-sm transition-colors duration-150 py-3 px-4 rounded-lg ${
+      isActive
+        ? 'text-purple-700 font-bold bg-purple-50'
+        : 'text-gray-600 hover:text-cyan-600 hover:bg-cyan-50 font-medium'
+    }`
+
   return (
     <>
       <nav className="border-b-2 border-cyan-500 bg-white px-6 md:px-12 py-3 flex items-center justify-between relative z-50">
         {/* Logo */}
         <div className="flex items-center">
-          <Link to="/" onClick={closeMenu}>
+          <NavLink to="/" onClick={closeMenu}>
             <img
               src={tech}
               alt="Tech4Tune"
               className="h-16 w-auto"
             />
-          </Link>
+          </NavLink>
         </div>
 
         {/* Desktop Links */}
         <div className="hidden md:flex items-center gap-8">
-          <Link to="/about" className="text-gray-500 hover:text-gray-900 text-sm font-medium">About</Link>
-          <Link to="/services" className="text-gray-500 hover:text-gray-900 text-sm font-medium">Services</Link>
-          <Link to="/pricing" className="text-gray-500 hover:text-gray-900 text-sm font-medium">Pricing</Link>
-          <Link
+          <NavLink to="/about" className={desktopLinkClass}>About</NavLink>
+          <NavLink to="/services" className={desktopLinkClass}>Services</NavLink>
+          <NavLink to="/pricing" className={desktopLinkClass}>Pricing</NavLink>
+          <NavLink
             to="/contact"
             className="bg-cyan-500 hover:bg-cyan-600 text-white text-sm font-semibold px-6 py-2 rounded-md border-2 border-cyan-500 transition-all duration-200"
           >
             Get in Touch →
-          </Link>
+          </NavLink>
         </div>
 
         {/* Hamburger Button */}
@@ -87,35 +100,17 @@ function Navbar() {
           }`}
         >
           <div className="flex flex-col px-6 py-4 gap-1">
-            <Link
-              to="/about"
-              onClick={closeMenu}
-              className="text-gray-600 hover:text-cyan-600 hover:bg-cyan-50 text-sm font-medium py-3 px-4 rounded-lg transition-colors duration-150"
-            >
-              About
-            </Link>
-            <Link
-              to="/services"
-              onClick={closeMenu}
-              className="text-gray-600 hover:text-cyan-600 hover:bg-cyan-50 text-sm font-medium py-3 px-4 rounded-lg transition-colors duration-150"
-            >
-              Services
-            </Link>
-            <Link
-              to="/pricing"
-              onClick={closeMenu}
-              className="text-gray-600 hover:text-cyan-600 hover:bg-cyan-50 text-sm font-medium py-3 px-4 rounded-lg transition-colors duration-150"
-            >
-              Pricing
-            </Link>
+            <NavLink to="/about" onClick={closeMenu} className={mobileLinkClass}>About</NavLink>
+            <NavLink to="/services" onClick={closeMenu} className={mobileLinkClass}>Services</NavLink>
+            <NavLink to="/pricing" onClick={closeMenu} className={mobileLinkClass}>Pricing</NavLink>
             <div className="pt-2 pb-1">
-              <Link
+              <NavLink
                 to="/contact"
                 onClick={closeMenu}
                 className="block text-center bg-cyan-500 hover:bg-cyan-600 text-white text-sm font-semibold px-6 py-3 rounded-md border-2 border-cyan-500 transition-all duration-200"
               >
                 Get in Touch →
-              </Link>
+              </NavLink>
             </div>
           </div>
         </div>
