@@ -1,0 +1,30 @@
+import { Link } from 'react-router-dom'
+
+function CTA2() {
+  return (
+    <div data-aos="fade-up" className="py-24 px-16 text-center" style={{background: 'linear-gradient(135deg, #0a1628 0%, #0a2a3a 50%, #0a1628 100%)'}}>
+
+      {/* Heading */}
+      <h2 className="text-5xl font-black text-white mb-4">
+        Want to work with{' '}
+        <span className="text-cyan-400">us?</span>
+      </h2>
+
+      {/* Subtext */}
+      <p className="text-gray-400 text-lg mb-10">
+        We'd love to hear about your business and how we can help.
+      </p>
+
+      {/* Button */}
+      <Link
+        to="/contact"
+        className="bg-cyan-500 hover:bg-cyan-400 text-white font-semibold px-10 py-4 rounded-xl transition-all duration-200 inline-block"
+      >
+        Get in Touch →
+      </Link>
+
+    </div>
+  )
+}
+
+export default CTA2
