@@ -35,7 +35,7 @@ const services = [
 
 function ServicesSection() {
   return (
-    <div data-aos="fade-up" className="bg-white px-16 py-24">
+    <div data-aos="fade-up" className="bg-white px-6 sm:px-10 md:px-16 py-16 md:py-24">
 
       {/* Top Label */}
       <p className="text-cyan-500 text-sm font-bold tracking-widest uppercase mb-3">
@@ -43,22 +43,22 @@ function ServicesSection() {
       </p>
 
       {/* Heading */}
-      <h2 className="text-5xl font-black text-gray-900 mb-4 max-w-3xl leading-tight">
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-4 max-w-3xl leading-tight">
         Everything your business needs to{' '}
         <span className="text-cyan-500">grow online.</span>
       </h2>
 
       {/* Subtext */}
-      <p className="text-gray-400 text-lg mb-14 max-w-md leading-relaxed">
+      <p className="text-gray-400 text-base md:text-lg mb-10 md:mb-14 max-w-md leading-relaxed">
         From building your website to running your ads — we handle it all under one roof.
       </p>
 
       {/* Cards Grid */}
-      <div className="grid grid-cols-3 gap-6 mb-14">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 mb-12 md:mb-14">
         {services.map((service, index) => (
-          <div key={index} className="border border-gray-200 rounded-2xl p-8 hover:shadow-md transition-all duration-200">
+          <div key={index} className="border border-gray-200 rounded-2xl p-6 md:p-8 hover:shadow-md transition-all duration-200">
             {/* Icon */}
-            <div className="bg-cyan-50 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-6">
+            <div className="bg-cyan-50 w-12 h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center text-2xl mb-5 md:mb-6">
               {service.icon}
             </div>
             {/* Title */}

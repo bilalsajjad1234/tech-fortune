@@ -20,8 +20,8 @@ function ContactSection() {
   }
 
   return (
-    <div data-aos="fade-up" className="bg-white px-16 py-24">
-      <div className="flex gap-16 max-w-6xl mx-auto">
+    <div data-aos="fade-up" className="bg-white px-6 sm:px-10 md:px-16 py-16 md:py-24">
+      <div className="flex flex-col md:flex-row gap-10 md:gap-16 max-w-6xl mx-auto">
 
         {/* Left Side */}
         <div className="flex-1">
@@ -32,8 +32,8 @@ function ContactSection() {
           </p>
 
           {/* Heading */}
-          <h1 className="text-5xl font-black text-gray-900 leading-tight mb-4">
-            Let's talk about your <br />
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 leading-tight mb-4">
+            Let's talk about your{' '}
             <span className="text-cyan-500">business.</span>
           </h1>
 
@@ -45,7 +45,7 @@ function ContactSection() {
           {/* Contact Info */}
           <div className="flex flex-col gap-6">
             <div className="flex items-center gap-4">
-              <div className="bg-gray-100 w-10 h-10 rounded-xl flex items-center justify-center text-lg">
+              <div className="bg-gray-100 w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0">
                 📧
               </div>
               <div>
@@ -55,7 +55,7 @@ function ContactSection() {
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="bg-gray-100 w-10 h-10 rounded-xl flex items-center justify-center text-lg">
+              <div className="bg-gray-100 w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0">
                 📞
               </div>
               <div>
@@ -65,7 +65,7 @@ function ContactSection() {
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="bg-gray-100 w-10 h-10 rounded-xl flex items-center justify-center text-lg">
+              <div className="bg-gray-100 w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0">
                 📍
               </div>
               <div>
@@ -75,7 +75,7 @@ function ContactSection() {
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="bg-gray-100 w-10 h-10 rounded-xl flex items-center justify-center text-lg">
+              <div className="bg-gray-100 w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0">
                 💬
               </div>
               <div>
@@ -89,7 +89,7 @@ function ContactSection() {
 
         {/* Right Side — Form */}
         <div className="flex-1">
-          <div className="border border-gray-200 rounded-2xl p-8 shadow-sm">
+          <div className="border border-gray-200 rounded-2xl p-6 md:p-8 shadow-sm">
 
             <h2 className="text-gray-900 font-black text-xl mb-1">Send us a message</h2>
             <p className="text-gray-400 text-sm mb-6">We'll get back to you within 24 hours.</p>

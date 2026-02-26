@@ -266,7 +266,7 @@ function PricingSection() {
   const cards = pricingData[activeTab]
 
   return (
-    <div data-aos="fade-up" className="bg-white px-16 py-24">
+    <div data-aos="fade-up" className="bg-white px-6 sm:px-10 md:px-16 py-16 md:py-24">
 
       {/* Label */}
       <p className="text-cyan-500 text-xs font-bold tracking-widest uppercase text-center mb-3">
@@ -274,23 +274,23 @@ function PricingSection() {
       </p>
 
       {/* Heading */}
-      <h2 className="text-5xl font-black text-gray-900 text-center mb-3">
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 text-center mb-3">
         Simple, transparent <span className="text-cyan-500">pricing.</span>
       </h2>
 
       {/* Subtext */}
-      <p className="text-gray-400 text-center text-sm mb-10 max-w-md mx-auto">
+      <p className="text-gray-400 text-center text-sm mb-8 md:mb-10 max-w-md mx-auto">
         Pick a service or bundle everything together. All plans require a 6-month minimum commitment.
       </p>
 
-      {/* Tabs */}
-      <div className="flex justify-center mb-12">
-        <div className="flex bg-gray-100 rounded-full p-1 gap-1">
+      {/* Tabs — scrollable on mobile */}
+      <div className="flex justify-center mb-10 md:mb-12">
+        <div className="flex bg-gray-100 rounded-full p-1 gap-1 overflow-x-auto max-w-full scrollbar-hide">
           {tabs.map(tab => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap flex-shrink-0 ${
                 activeTab === tab
                   ? 'bg-cyan-500 text-white shadow'
                   : 'text-gray-500 hover:text-gray-800'
@@ -301,30 +301,34 @@ function PricingSection() {
           ))}
         </div>
       </div>
+
       {/* Full Service Extra Heading */}
-{activeTab === 'Full-Service' && (
-  <div className="text-center mb-10">
-    <h3 className="text-4xl font-black text-gray-900">
-      Bundle everything. <span className="text-cyan-500">Save more.</span>
-    </h3>
-    <p className="text-gray-400 text-sm mt-3">
-      Website + SEO + Social + Ads — all managed by one team.
-    </p>
-  </div>
-)}
+      {activeTab === 'Full-Service' && (
+        <div className="text-center mb-8 md:mb-10">
+          <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-gray-900">
+            Bundle everything. <span className="text-cyan-500">Save more.</span>
+          </h3>
+          <p className="text-gray-400 text-sm mt-3">
+            Website + SEO + Social + Ads — all managed by one team.
+          </p>
+        </div>
+      )}
 
       {/* Cards */}
-      <div className="grid grid-cols-3 gap-6 max-w-5xl mx-auto mb-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-10">
         {cards.map((card, i) => (
           <div
             key={i}
-            className={`relative rounded-2xl p-8 border-2 ${
+            className={`relative rounded-2xl p-6 md:p-8 border-2 ${
               card.popular
                 ? 'border-cyan-500'
                 : card.dark
                 ? 'border-transparent'
                 : 'border-gray-200'
-            } ${card.dark ? 'bg-gray-900' : 'bg-white'}`}
+            } ${card.dark ? 'bg-gray-900' : 'bg-white'} ${
+              // On sm (2-col), make the last card full width if it's the 3rd
+              cards.length === 3 && i === 2 ? 'sm:col-span-2 md:col-span-1' : ''
+            }`}
           >
             {/* Popular Badge */}
             {card.popular && (
@@ -347,10 +351,10 @@ function PricingSection() {
 
             {/* Price */}
             <div className="flex items-end gap-1 mb-2">
-              <span className={`text-5xl font-black ${card.dark ? 'text-white' : 'text-gray-900'}`}>
+              <span className={`text-4xl md:text-5xl font-black ${card.dark ? 'text-white' : 'text-gray-900'}`}>
                 {card.price}
               </span>
-              <span className={`text-sm mb-2 ${card.dark ? 'text-gray-400' : 'text-gray-400'}`}>
+              <span className="text-sm mb-2 text-gray-400">
                 {card.period}
               </span>
             </div>
@@ -365,7 +369,7 @@ function PricingSection() {
             <ul className="flex flex-col gap-3 mb-8">
               {card.features.map((f, j) => (
                 <li key={j} className="flex items-center gap-2">
-                  <span className={`text-sm font-semibold ${f.star ? 'text-cyan-500' : ''}`}>
+                  <span className={`text-sm font-semibold flex-shrink-0 ${f.star ? 'text-cyan-500' : ''}`}>
                     {f.star ? '★' : '✓'}
                   </span>
                   <span className={`text-sm ${f.star ? 'text-cyan-500' : card.dark ? 'text-gray-300' : 'text-gray-600'}`}>
@@ -393,7 +397,7 @@ function PricingSection() {
       </div>
 
       {/* Bottom Banner */}
-      <div className="max-w-5xl mx-auto bg-gray-100 rounded-2xl px-8 py-5 flex items-center justify-between">
+      <div className="max-w-5xl mx-auto bg-gray-100 rounded-2xl px-6 md:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <p className="text-gray-900 font-bold text-base">Need custom development?</p>
           <p className="text-gray-400 text-sm">CMS, app development, full-stack projects — scoped to your needs.</p>

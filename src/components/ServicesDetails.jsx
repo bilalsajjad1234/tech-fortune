@@ -39,7 +39,7 @@ const services = [
 
 function ServicesDetail() {
   return (
-    <div className="bg-white px-16 py-24">
+    <div data-aos="fade-up" className="bg-white px-6 sm:px-10 md:px-16 py-16 md:py-24">
 
       {/* Label */}
       <p className="text-cyan-500 text-xs font-bold tracking-widest uppercase text-center mb-3">
@@ -47,30 +47,30 @@ function ServicesDetail() {
       </p>
 
       {/* Heading */}
-      <h2 className="text-5xl font-black text-gray-900 text-center mb-4">
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 text-center mb-4">
         Everything you need to <span className="text-cyan-500">grow online.</span>
       </h2>
 
       {/* Subtext */}
-      <p className="text-gray-400 text-center text-base mb-16 max-w-lg mx-auto leading-relaxed">
+      <p className="text-gray-400 text-center text-base mb-12 md:mb-16 max-w-lg mx-auto leading-relaxed">
         Six core services, each built to help your business attract more customers and drive revenue.
       </p>
 
       {/* Service Cards */}
-      <div className="flex flex-col gap-6 max-w-4xl mx-auto">
+      <div className="flex flex-col gap-5 max-w-4xl mx-auto">
         {services.map((service, i) => (
-          <div key={i} className="bg-gray-50 rounded-2xl p-8 flex gap-6">
+          <div key={i} className="bg-gray-50 rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row gap-5">
 
             {/* Icon */}
-            <div className="bg-cyan-50 w-16 h-16 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">
+            <div className="bg-cyan-50 w-14 h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center text-2xl md:text-3xl flex-shrink-0">
               {service.icon}
             </div>
 
             {/* Content */}
             <div>
-              <h3 className="text-gray-900 font-black text-xl mb-2">{service.title}</h3>
+              <h3 className="text-gray-900 font-black text-lg md:text-xl mb-2">{service.title}</h3>
               <p className="text-gray-500 text-sm leading-relaxed mb-3">{service.desc}</p>
-              <p className="text-gray-600 text-sm">
+              <p className="text-gray-600 text-sm leading-relaxed">
                 <span className="font-bold text-gray-800">What's included:</span>{' '}
                 {service.included}
               </p>

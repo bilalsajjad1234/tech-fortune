@@ -5,10 +5,10 @@ function Footer() {
     <footer style={{background: '#0a1628'}}>
       
       {/* Main Footer */}
-      <div className="px-16 py-16 grid grid-cols-4 gap-10">
+      <div className="px-6 sm:px-10 md:px-16 py-12 md:py-16 grid grid-cols-2 md:grid-cols-4 gap-10">
 
         {/* Col 1 — Logo + Info */}
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-2 mb-4">
             <div className="bg-cyan-500 text-white font-bold text-sm px-2 py-1 rounded-lg">
               T4
@@ -60,7 +60,7 @@ function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-gray-800 px-16 py-6 flex items-center justify-between">
+      <div className="border-t border-gray-800 px-6 sm:px-10 md:px-16 py-5 md:py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
         <p className="text-gray-500 text-sm">© 2026 Tech4Tune. All rights reserved.</p>
         <div className="flex gap-6">
           <span className="text-gray-500 hover:text-white text-sm cursor-pointer transition">Privacy</span>

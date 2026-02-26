@@ -1,6 +1,6 @@
 function WhyUs() {
   return (
-    <div className="bg-gray-100 px-16 py-24 text-center">
+    <div data-aos="fade-up" className="bg-gray-100 px-6 sm:px-10 md:px-16 py-16 md:py-24 text-center">
 
       {/* Label */}
       <p className="text-cyan-500 text-xs font-bold tracking-widest uppercase mb-3">
@@ -8,12 +8,12 @@ function WhyUs() {
       </p>
 
       {/* Heading */}
-      <h2 className="text-5xl font-black text-gray-900 mb-14">
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-10 md:mb-14">
         What makes us <span className="text-cyan-500">different.</span>
       </h2>
 
       {/* Cards */}
-      <div className="grid grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
 
         <div className="bg-white rounded-2xl p-8 text-left">
           <div className="bg-cyan-50 w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-6">
@@ -35,7 +35,7 @@ function WhyUs() {
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl p-8 text-left">
+        <div className="bg-white rounded-2xl p-8 text-left sm:col-span-2 md:col-span-1">
           <div className="bg-cyan-50 w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-6">
             🎯
           </div>
